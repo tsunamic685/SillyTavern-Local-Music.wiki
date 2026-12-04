@@ -19,12 +19,20 @@ Choose where the player appears under **Extensions → Local Music → Playback 
 ## Playback Controls
 
 Both the floating widget and the Extensions panel console stay synced in real time and provide:
-- **Play / Pause**, **Previous**, **Next**, **Stop** (with optional fade)
+- **Play / Pause**, **Previous**, **Next**, **Stop** (rewinds to `0:00` while keeping your queue loaded)
+- **Clear Playlist** (trash icon — stops audio, empties the queue, resets the widget to `Idle`, and clears any saved playback state for the current chat)
 - **Seek bar** with live elapsed / total time (powered by HTTP `Range` streaming)
 - **Loop cycle**: No loop → Loop playlist (when >1 tracks) → Loop single track (`1`)
 - **Shuffle toggle** (preserves original queue order when turned back off)
 - **Mute & Master Volume** slider (persisted across reloads)
 - **Expandable Playlist Queue** (click any track in the queue to jump straight to it)
+
+## Save & Restore Playback Per Chat
+
+Under **Playback & Chat Behavior**, enable **Save & restore playback per chat** *(on by default)* to store each chat's active queue, track, timestamp, loop/shuffle settings, and playing/paused state inside SillyTavern's `chatMetadata`:
+- Returning to a chat (or reloading SillyTavern) automatically restores your playlist and seeks back to where you left off.
+- If any saved tracks were removed from disk, missing files are skipped cleanly while keeping the rest of the playlist.
+- Clicking **Clear Playlist** (or running `/music-clear`) resets the player and clears that chat's saved playback snapshot.
 
 ## Supported Audio Formats
 
@@ -59,6 +67,7 @@ Click **Reset** to restore the built-in default template for the currently selec
 | --- | --- |
 | `/music-play <track or folder>` | Play a track, a folder name, or a `\|`-separated list of tracks/folders (e.g., `/music-play combat` or `/music-play tavern.mp3 \| rainy_night.ogg`). |
 | `/music-pause` | Toggle pause / resume on the active track. |
-| `/music-stop` | Stop playback (with fade-out). |
+| `/music-stop` | Stop playback and rewind to `0:00` (keeps queue loaded). |
+| `/music-clear` | Stop playback, clear the playlist queue, and clear saved playback for the current chat. |
 | `/music-rescan` | Rescan all configured music folders and refresh the AI prompt. |
 | `/music-auto` | Run a one-off quiet background AI request (`Separate AI response` runner) to pick music for the current scene on demand. |
