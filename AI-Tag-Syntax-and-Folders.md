@@ -89,9 +89,20 @@ Music/
     └── dungeon_drone.m4a
 ```
 
-Under **AI Trigger & Prompt Settings → Track names sent to AI**, you can choose:
-- **Relative path (includes subfolders)** *(default)*: Sends both **Available Folders** (with track counts) and individual track paths.
-- **Filename only**: Sends **Available Folders** plus bare filenames (shorter when subfolders are long).
-- **Folders only (saves tokens)**: Sends *only* folder names and track counts—ideal for large music libraries with hundreds or thousands of files!
+Under **AI Trigger & Prompt Settings → Track names sent to AI**, you can choose how your library is formatted in the prompt:
+
+- **Grouped by folder (recommended)** *(default)*: Mentions each folder/album name **once** as a header with its track count, followed by bare filenames underneath—giving the AI full album/mood context and exact folder names for `[music folder="..."]` without repeating long directory prefixes on every line:
+  ```text
+  [ambient] (2 tracks):
+  - rainy_night.ogg
+  - fireplace.mp3
+
+  [combat] (2 tracks):
+  - boss_theme.flac
+  - skirmish.mp3
+  ```
+- **Relative path (includes subfolders)**: Sends a separate **Available Folders** block plus the full relative path on every track line (useful if many folders share identical filenames like `01_Intro.mp3`).
+- **Filename only**: Sends **Available Folders** plus bare filenames without grouping.
+- **Folders only (saves tokens)**: Sends *only* folder names and track counts—ideal for very large music libraries with thousands of files.
 
 You can also cap prompt size with **Max tracks in prompt (0 = all)**, which caps both the track list and the folder list cleanly.

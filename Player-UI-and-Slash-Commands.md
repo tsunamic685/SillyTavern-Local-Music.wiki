@@ -47,8 +47,8 @@ The server plugin scans and streams:
 
 Under **AI Trigger & Prompt Settings**, you can customize the prompt template for whichever trigger mode is active using three placeholders:
 
-- `{{tracks}}` — Formatted track list (or folder list when **Folders only** is selected).
-- `{{folders}}` — Formatted **Available Folders** summary with effective track counts (omitted automatically when **Folders only** is active so it isn't duplicated).
+- `{{tracks}}` — Formatted track list (grouped under `[folder] (N tracks):` headers by default, or relative paths / filenames / folders-only).
+- `{{folders}}` — Formatted **Available Folders** summary with effective track counts (omitted automatically when **Grouped by folder** or **Folders only** is active so folders aren't listed twice).
 - `{{current}}` — Currently playing track, playlist position, loop mode, and shuffle status (when **Include currently playing track in prompt** is enabled).
 
 Click **Reset** to restore the built-in default template for the currently selected trigger mode, and expand **Preview prompt** to inspect the exact rendered text and character count.
